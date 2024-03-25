@@ -14,7 +14,20 @@ Obviously the serialized data is processed from start to end (left to right) so 
 ### Integer
 Integers are always started with `i` and ended with `e` and the value is simply the text representation of the number.  
 So integers has the pattern `i\d+e`  
+Datatype for this should be at least 64bit long 
 ### Byte String
+Byte Strings are started with number of bytes, then a colon and actual data after that. 
+e.g. `10:abcdefghij`
+### List
+Lists are started with `l` and ended with `e`, in between all values are stored as concatenated bencoded version
+e.g. `[10, "Hi"]` will be encoded as `li10e2:Hie`   
+Lists can be nested and an empty list is `le`
+### Dictionary
+Dictionary is an ordered HashMap which starts with `d` and ends with `e`, in between each element is stored as `<key><value>` which means bencoded version of key and its value are concatenated together
+Dictionary keys MUST always be sorted and keys must be strings    
+Dictionaries can be nested  
+Empty dictionary is `de`  
+e.g. `{'name': "File", 'size': 100, 'files': ['a.txt', 'b.txt']}` will be encoded as `d5:filesl5:a.txt5:b.txte4:name4:File4:sizei100ee`  
 
 # Structure
 # Other Informations
