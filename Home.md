@@ -13,13 +13,13 @@ Obviously the serialized data is processed from start to end (left to right) so 
   
 ### Integer
 Integers are always started with `i` and ended with `e` and the value is simply the text representation of the number.  
-So integers has the pattern `i\d+e`  
-Datatype for this should be at least 64bit long 
+So integers has the pattern `i\d+e`   
+Datatype for this should be at least 64bit long   
 ### Byte String
-Byte Strings are started with number of bytes, then a colon and actual data after that. 
+Byte Strings are started with number of bytes, then a colon and actual data after that.   
 e.g. `10:abcdefghij`
 ### List
-Lists are started with `l` and ended with `e`, in between all values are stored as concatenated bencoded version
+Lists are started with `l` and ended with `e`, in between all values are stored as concatenated bencoded version  
 e.g. `[10, "Hi"]` will be encoded as `li10e2:Hie`   
 Lists can be nested and an empty list is `le`
 ### Dictionary
