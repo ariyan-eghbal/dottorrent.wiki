@@ -30,4 +30,14 @@ Empty dictionary is `de`
 e.g. `{'name': "File", 'size': 100, 'files': ['a.txt', 'b.txt']}` will be encoded as `d5:filesl5:a.txt5:b.txte4:name4:File4:sizei100ee`  
 
 # Structure
+`.torrent` file is called Metainfo file. The Metainfo file is a bencoded dictionary.  
+Currently there are two official versions of Metainfo but some clients added additional keys to the file which are not a part of official specification, also there are some patches which are accepted and add features to the torrent files but they may not be supported by all clients.  
+
+- **announce**: The announce URL of the tracker (String)
+- **announce-list**: this is an [extension to the official specification](http://bittorrent.org/beps/bep_0012.html), if this exists and client supports it, the `accounce` field is ignored, but still it is client's choice (list of lists of strings - Optional).
+- **creation date**: Unix timestamp for creation time of the torrent (Integer - Optional)
+- **comment**: Free style Comments (String - Optional)
+- **created by**: name and version of the program used to create the .torrent (String - Optional)
+- **encoding**: encoding used to strings in .torrent file (String - Optional)
+- **info**: dictionary that describes the meta information of the torrent. (Dictionary)
 # Other Informations
