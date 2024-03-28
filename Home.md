@@ -41,9 +41,9 @@ Currently there are two official versions of Metainfo but some clients added add
 - **encoding**: encoding used to strings in .torrent file (String - Optional)
 - **info**: dictionary that describes the meta information of the torrent. (Dictionary)
 ## info dictionary
-- piece length: number of bytes in each piece (integer)
-- pieces: 20-byte SHA1 hash values for all pieces are concatenated together **without** any type of encoding in this key (string)
-- private: Boolean represented as integer which indicates if the torrent is private or not. 
+- **piece length**: number of bytes in each piece (integer)
+- **pieces**: 20-byte SHA1 hash values for all pieces are concatenated together **without** any type of encoding in this key (string)
+- **private**: Boolean represented as integer which indicates if the torrent is private or not. (Integer - Optional)
     - for true client only contacts with trackers explicitly described in the torrent file. If false, the client may obtain peer from other sources like PEX peer exchange and DHT. 
 
 # Other Informations
