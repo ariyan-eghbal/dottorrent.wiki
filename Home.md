@@ -45,5 +45,16 @@ Currently there are two official versions of Metainfo but some clients added add
 - **pieces**: 20-byte SHA1 hash values for all pieces are concatenated together **without** any type of encoding in this key (string)
 - **private**: Boolean represented as integer which indicates if the torrent is private or not. (Integer - Optional)
     - for true client only contacts with trackers explicitly described in the torrent file. If false, the client may obtain peer from other sources like PEX peer exchange and DHT. 
+- **name**: Suggested name for saving torrent on disk, can be either a filename or directory name (String - Optional)
+- **length**: length of the torrent file, only when torrent is a single file torrent (Integer - either this or `files` is mandatory)
+- **md5sum**: 32 character hex representation of MD5 hash of the file when torrent is a single file torrent, this is non standard and only some clients use it (String - Optional)
+- **files**: a list of dictionaries which contains information about each file in the torrent (Dictionary - either this or `length` is mandatory)  
+    When the torrent is a multi-file torrent this key exists instead of the length key. for multi-file torrent the protocol threads it like a single file torrent with all files concatenated together to form a single file so all other information which is needed to be calculated for files and is not a list should be calculated from concatenation of the files with the order stated in the `files` key.  
+    The `files` key consists of three sub keys:  
+    - **length**: length of the torrent file (Integer)
+    - **md5sum**: 32 character hex representation of MD5 hash of the file, this is non standard and only some clients use it (String - Optional)
+    - **path**: a list of strings which form the complete directory tree for that file, this means last item is the filename (List of Strings)
 
-# Other Informations
+
+
+# Other Information
